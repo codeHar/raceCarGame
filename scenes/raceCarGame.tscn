@@ -1,6 +1,8 @@
-[gd_scene format=3 uid="uid://bnk5vm8a6gnee"]
+[gd_scene format=4 uid="uid://bnk5vm8a6gnee"]
 
 [ext_resource type="Script" uid="uid://q16se8dsnem3" path="res://game_components/raceCarGame/race_car_game.gd" id="1_ubjgq"]
+[ext_resource type="Texture2D" uid="uid://cs4diprxo5cvd" path="res://art/racingCarGame/Spritesheets/spritesheet_tiles.png" id="2_v04ny"]
+[ext_resource type="Texture2D" uid="uid://5lfmi08baw3t" path="res://art/racingCarGame/PNG/Objects/tires_white_alt.png" id="3_al4dk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g6d6o"]
 font_size = 36
@@ -17,11 +19,36 @@ font_size = 30
 outline_size = 14
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2lw6x"]
+texture = ExtResource("2_v04ny")
+texture_region_size = Vector2i(128, 128)
+5:7/0 = 0
+4:7/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+4:9/0 = 0
+3:10/0 = 0
+4:11/0 = 0
+5:10/0 = 0
+4:10/0 = 0
+0:15/0 = 0
+0:17/0 = 0
+0:16/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ubjgq"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_2lw6x")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v04ny"]
+size = Vector2(513, 191.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al4dk"]
+size = Vector2(19, 118)
+
 [node name="raceCarGame" type="Node2D" unique_id=723810524]
 script = ExtResource("1_ubjgq")
 
 [node name="inGameUI" type="CanvasLayer" parent="." unique_id=615409259]
-visible = false
 
 [node name="ButtonQuit" type="Node2D" parent="inGameUI" unique_id=962892648]
 position = Vector2(983, 93)
@@ -64,6 +91,7 @@ grow_vertical = 2
 theme_type_variation = &"FlatButton"
 
 [node name="StartScreen" type="CanvasLayer" parent="." unique_id=180223109]
+visible = false
 
 [node name="Panel" type="Panel" parent="StartScreen" unique_id=1965377059]
 anchors_preset = 15
@@ -260,3 +288,196 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="track" type="Node2D" parent="." unique_id=550334047]
+
+[node name="ColorRect" type="ColorRect" parent="track" unique_id=842643135]
+offset_right = 1171.0
+offset_bottom = 668.0
+color = Color(0.20866062, 0.746875, 0.031228028, 1)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="track" unique_id=1986545167]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAEAAIAAAAFAAoAAAAFAAIAAAAFAAoAAAAGAAIAAAAFAAoAAAAHAAIAAAAFAAoAAAAIAAIAAAAFAAoAAAAJAAIAAAAAABEAAAAKAAIAAAAFAAoAAAALAAIAAAAFAAoAAAAMAAIAAAAFAAoAAAANAAIAAAAFAAoAAAAOAAIAAAAFAAcAAAADAAIAAAAFAAgAAAAOAAMAAAAEAAkAAAAOAAQAAAAEAAkAAAAOAAUAAAAEAAkAAAAOAAYAAAAEAAkAAAAKAAMAAAAEAAoAAAALAAMAAAAEAAoAAAAMAAMAAAAEAAoAAAANAAMAAAAEAAoAAAANAAQAAAAEAAoAAAANAAUAAAAEAAoAAAANAAYAAAAEAAoAAAAJAAMAAAAAABAAAAAIAAMAAAAEAAoAAAAHAAMAAAAEAAoAAAAGAAMAAAAEAAoAAAAFAAMAAAAEAAoAAAAEAAMAAAAEAAoAAAAEAAQAAAAEAAoAAAAEAAUAAAAEAAoAAAAEAAYAAAAEAAoAAAADAAMAAAAEAAsAAAADAAQAAAAEAAsAAAADAAUAAAAEAAsAAAADAAYAAAAEAAsAAAADAAcAAAAEAAsAAAAEAAcAAAAEAAoAAAAFAAcAAAAEAAoAAAAGAAcAAAAEAAoAAAAHAAcAAAAEAAoAAAAIAAcAAAAEAAoAAAAJAAcAAAAEAAoAAAAKAAcAAAAEAAoAAAALAAcAAAAEAAoAAAAMAAcAAAAEAAoAAAANAAcAAAAEAAoAAAAOAAcAAAAEAAkAAAADAAgAAAAEAAgAAAAOAAgAAAAEAAcAAAAEAAgAAAADAAoAAAAFAAgAAAADAAoAAAAGAAgAAAADAAoAAAAHAAgAAAADAAoAAAAIAAgAAAADAAoAAAAJAAgAAAADAAoAAAAKAAgAAAADAAoAAAALAAgAAAADAAoAAAAMAAgAAAADAAoAAAANAAgAAAADAAoAAAA=")
+tile_set = SubResource("TileSet_ubjgq")
+
+[node name="tires" type="Node2D" parent="track" unique_id=836731041]
+position = Vector2(-1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="track/tires" unique_id=1760136349]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(349.8, 289.8)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D2" type="Sprite2D" parent="track/tires" unique_id=116793020]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(350.8, 352.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D3" type="Sprite2D" parent="track/tires" unique_id=1219086282]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(348.8, 415.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D4" type="Sprite2D" parent="track/tires" unique_id=731033354]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(415.8, 288.8)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D5" type="Sprite2D" parent="track/tires" unique_id=1758322577]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(416.8, 351.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D6" type="Sprite2D" parent="track/tires" unique_id=748899125]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(414.8, 414.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D7" type="Sprite2D" parent="track/tires" unique_id=1692575070]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(480.8, 289.8)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D8" type="Sprite2D" parent="track/tires" unique_id=945401248]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(481.8, 352.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D9" type="Sprite2D" parent="track/tires" unique_id=441657949]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(479.8, 415.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D10" type="Sprite2D" parent="track/tires" unique_id=1676955034]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(546.8, 288.8)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D11" type="Sprite2D" parent="track/tires" unique_id=108743736]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(547.8, 351.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D12" type="Sprite2D" parent="track/tires" unique_id=1428213993]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(545.8, 414.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D13" type="Sprite2D" parent="track/tires" unique_id=1444555500]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(607.8, 287.8)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D14" type="Sprite2D" parent="track/tires" unique_id=1159161433]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(608.8, 350.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D15" type="Sprite2D" parent="track/tires" unique_id=1407285413]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(606.8, 413.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D16" type="Sprite2D" parent="track/tires" unique_id=353558957]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(673.8, 286.8)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D17" type="Sprite2D" parent="track/tires" unique_id=1369678066]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(674.8, 349.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D18" type="Sprite2D" parent="track/tires" unique_id=233932952]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(672.8, 412.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D19" type="Sprite2D" parent="track/tires" unique_id=1683441730]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(738.8, 287.8)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D20" type="Sprite2D" parent="track/tires" unique_id=1103347182]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(739.8, 350.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D21" type="Sprite2D" parent="track/tires" unique_id=988548688]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(737.8, 413.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D22" type="Sprite2D" parent="track/tires" unique_id=1430438449]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(804.8, 286.8)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D23" type="Sprite2D" parent="track/tires" unique_id=2103209659]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(805.8, 349.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="Sprite2D24" type="Sprite2D" parent="track/tires" unique_id=715729238]
+modulate = Color(0.36562502, 0.36562502, 0.36562502, 1)
+position = Vector2(803.8, 412.79993)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_al4dk")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="track" unique_id=1663143141]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="track/StaticBody2D" unique_id=708128858]
+position = Vector2(575.5, 352.25)
+shape = SubResource("RectangleShape2D_v04ny")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="track/StaticBody2D" unique_id=1561893593]
+polygon = PackedVector2Array(254, 137, 902, 139, 937, 154, 948, 182, 948, 523, 933, 552, 910, 564, 919, 617, 995, 594, 999, 477, 1000, 264, 978, 94, 854, 88, 589, 81, 339, 69, 217, 52, 197, 82)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="track/StaticBody2D" unique_id=356727251]
+polygon = PackedVector2Array(260, 137, 228, 145, 209, 164, 204, 189, 204, 529, 219, 555, 251, 565, 914, 564, 930, 621, 142, 618, 117, 443, 123, 269, 158, 85, 203, 63, 253, 82)
+
+[node name="TimerOilSpill" type="Timer" parent="track" unique_id=1587136729]
+
+[node name="OilSpawn1" type="Node2D" parent="." unique_id=342493020]
+position = Vector2(784, 197)
+
+[node name="OilSpawn2" type="Node2D" parent="." unique_id=577957787]
+position = Vector2(386, 508)
+
+[node name="OilSpawn3" type="Node2D" parent="." unique_id=666399925]
+position = Vector2(287, 190)
+
+[node name="LapMarker" type="Area2D" parent="." unique_id=2135624742 groups=["lap"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LapMarker" unique_id=1667728396]
+position = Vector2(604.5, 197)
+shape = SubResource("RectangleShape2D_al4dk")
+
+[connection signal="pressed" from="inGameUI/ButtonQuit/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="StartScreen/ButtonPlay/Button" to="." method="_on_button_play_pressed"]
+[connection signal="pressed" from="StartScreen/ButtonQuit/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GameOverScreen/ButtonQuit/Button" to="." method="_on_button_pressed"]
