@@ -1,0 +1,591 @@
+[gd_scene format=3 uid="uid://bw2pjms4dnniw"]
+
+[ext_resource type="Texture2D" uid="uid://cy78qad7k6ai0" path="res://icon.svg" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cnkohkniw3mdi" path="res://game_components/main_menu/game_button.gd" id="2_0wfyh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sgp6g"]
+atlas = ExtResource("1_o5qli")
+
+[sub_resource type="LabelSettings" id="LabelSettings_o5qli"]
+font_size = 36
+outline_size = 15
+outline_color = Color(0.037500024, 0.037500024, 0.037500024, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0wfyh"]
+font_size = 60
+outline_size = 28
+outline_color = Color(0.037500024, 0.037500024, 0.037500024, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sugp2"]
+font_size = 20
+outline_size = 10
+outline_color = Color(0.028124988, 0.028124988, 0.028124988, 1)
+
+[node name="Main" type="Node2D" unique_id=723810524]
+
+[node name="MainMenu" type="Node2D" parent="." unique_id=908366650]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="MainMenu" unique_id=875539559]
+
+[node name="Control" type="Control" parent="MainMenu/CanvasLayer" unique_id=613593235]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainMenu/CanvasLayer/Control" unique_id=845021745]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 2.0
+offset_right = 1080.0
+offset_bottom = 646.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/CanvasLayer/Control/ScrollContainer" unique_id=96685402]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameButton" type="TextureRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer" unique_id=1422528230]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sgp6g")
+script = ExtResource("2_0wfyh")
+game_name = "starting_ui"
+game_number = "1"
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton" unique_id=686474591]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12812501, 0.12812501, 0.12812501, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton/bg" unique_id=1791871449]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 999.0
+offset_bottom = 109.0
+
+[node name="LabelNumber" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton" unique_id=1497352041]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 186.0
+offset_bottom = 165.0
+text = "#0
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="LabelTitle" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton" unique_id=860478797]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 19.0
+offset_right = 706.0
+offset_bottom = 102.0
+text = "Title"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playButton" type="Node2D" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton" unique_id=695426118]
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton/playButton" unique_id=417410390]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+color = Color(0.100000024, 0.100000024, 0.100000024, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton/playButton/bg" unique_id=2120487344]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 171.0
+offset_bottom = 41.0
+color = Color(0.35869282, 0.46121994, 0.871875, 1)
+
+[node name="Label" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton/playButton" unique_id=1379248737]
+offset_left = 809.0
+offset_top = 45.0
+offset_right = 973.0
+offset_bottom = 80.0
+text = "Play"
+label_settings = SubResource("LabelSettings_sugp2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton/playButton" unique_id=1741389719]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+theme_type_variation = &"FlatButton"
+
+[node name="GameButton2" type="TextureRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer" unique_id=1700464832]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sgp6g")
+script = ExtResource("2_0wfyh")
+game_name = "Race Cars"
+game_number = "2"
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2" unique_id=1641946190]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12812501, 0.12812501, 0.12812501, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2/bg" unique_id=833483320]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 999.0
+offset_bottom = 109.0
+
+[node name="LabelNumber" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2" unique_id=26518535]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 186.0
+offset_bottom = 165.0
+text = "#0
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="LabelTitle" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2" unique_id=918403392]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 19.0
+offset_right = 706.0
+offset_bottom = 102.0
+text = "Title"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playButton" type="Node2D" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2" unique_id=1948645225]
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2/playButton" unique_id=280589705]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+color = Color(0.100000024, 0.100000024, 0.100000024, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2/playButton/bg" unique_id=1451028064]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 171.0
+offset_bottom = 41.0
+color = Color(0.35869282, 0.46121994, 0.871875, 1)
+
+[node name="Label" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2/playButton" unique_id=411815168]
+offset_left = 809.0
+offset_top = 45.0
+offset_right = 973.0
+offset_bottom = 80.0
+text = "Play"
+label_settings = SubResource("LabelSettings_sugp2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2/playButton" unique_id=730173235]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+theme_type_variation = &"FlatButton"
+
+[node name="GameButton3" type="TextureRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer" unique_id=67425766]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sgp6g")
+script = ExtResource("2_0wfyh")
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3" unique_id=767426216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12812501, 0.12812501, 0.12812501, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3/bg" unique_id=2062942752]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 999.0
+offset_bottom = 109.0
+
+[node name="LabelNumber" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3" unique_id=1823256425]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 186.0
+offset_bottom = 165.0
+text = "#0
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="LabelTitle" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3" unique_id=149820863]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 19.0
+offset_right = 706.0
+offset_bottom = 102.0
+text = "Title"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playButton" type="Node2D" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3" unique_id=1142639714]
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3/playButton" unique_id=1730372276]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+color = Color(0.100000024, 0.100000024, 0.100000024, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3/playButton/bg" unique_id=1538119104]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 171.0
+offset_bottom = 41.0
+color = Color(0.35869282, 0.46121994, 0.871875, 1)
+
+[node name="Label" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3/playButton" unique_id=423738827]
+offset_left = 809.0
+offset_top = 45.0
+offset_right = 973.0
+offset_bottom = 80.0
+text = "Play"
+label_settings = SubResource("LabelSettings_sugp2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3/playButton" unique_id=255867141]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+theme_type_variation = &"FlatButton"
+
+[node name="GameButton4" type="TextureRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer" unique_id=1431751868]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sgp6g")
+script = ExtResource("2_0wfyh")
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4" unique_id=316753400]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12812501, 0.12812501, 0.12812501, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4/bg" unique_id=1026550085]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 999.0
+offset_bottom = 109.0
+
+[node name="LabelNumber" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4" unique_id=2077513733]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 186.0
+offset_bottom = 165.0
+text = "#0
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="LabelTitle" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4" unique_id=2127061920]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 19.0
+offset_right = 706.0
+offset_bottom = 102.0
+text = "Title"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playButton" type="Node2D" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4" unique_id=486992267]
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4/playButton" unique_id=1454602642]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+color = Color(0.100000024, 0.100000024, 0.100000024, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4/playButton/bg" unique_id=107672142]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 171.0
+offset_bottom = 41.0
+color = Color(0.35869282, 0.46121994, 0.871875, 1)
+
+[node name="Label" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4/playButton" unique_id=564256125]
+offset_left = 809.0
+offset_top = 45.0
+offset_right = 973.0
+offset_bottom = 80.0
+text = "Play"
+label_settings = SubResource("LabelSettings_sugp2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4/playButton" unique_id=193966982]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+theme_type_variation = &"FlatButton"
+
+[node name="GameButton5" type="TextureRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer" unique_id=1808864716]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sgp6g")
+script = ExtResource("2_0wfyh")
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5" unique_id=1070189380]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12812501, 0.12812501, 0.12812501, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5/bg" unique_id=1848637151]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 999.0
+offset_bottom = 109.0
+
+[node name="LabelNumber" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5" unique_id=262376715]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 186.0
+offset_bottom = 165.0
+text = "#0
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="LabelTitle" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5" unique_id=469542926]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 19.0
+offset_right = 706.0
+offset_bottom = 102.0
+text = "Title"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playButton" type="Node2D" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5" unique_id=34887153]
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5/playButton" unique_id=2087815079]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+color = Color(0.100000024, 0.100000024, 0.100000024, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5/playButton/bg" unique_id=284573785]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 171.0
+offset_bottom = 41.0
+color = Color(0.35869282, 0.46121994, 0.871875, 1)
+
+[node name="Label" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5/playButton" unique_id=997645545]
+offset_left = 809.0
+offset_top = 45.0
+offset_right = 973.0
+offset_bottom = 80.0
+text = "Play"
+label_settings = SubResource("LabelSettings_sugp2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5/playButton" unique_id=1287451347]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+theme_type_variation = &"FlatButton"
+
+[node name="GameButton6" type="TextureRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer" unique_id=1008433121]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sgp6g")
+script = ExtResource("2_0wfyh")
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6" unique_id=1914757887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12812501, 0.12812501, 0.12812501, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6/bg" unique_id=1303152677]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 999.0
+offset_bottom = 109.0
+
+[node name="LabelNumber" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6" unique_id=1254327315]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 186.0
+offset_bottom = 165.0
+text = "#0
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="LabelTitle" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6" unique_id=832427162]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 19.0
+offset_right = 706.0
+offset_bottom = 102.0
+text = "Title"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playButton" type="Node2D" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6" unique_id=1632648880]
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6/playButton" unique_id=476896449]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+color = Color(0.100000024, 0.100000024, 0.100000024, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6/playButton/bg" unique_id=1143588786]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 171.0
+offset_bottom = 41.0
+color = Color(0.35869282, 0.46121994, 0.871875, 1)
+
+[node name="Label" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6/playButton" unique_id=245913664]
+offset_left = 809.0
+offset_top = 45.0
+offset_right = 973.0
+offset_bottom = 80.0
+text = "Play"
+label_settings = SubResource("LabelSettings_sugp2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6/playButton" unique_id=627622595]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+theme_type_variation = &"FlatButton"
+
+[node name="GameButton7" type="TextureRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer" unique_id=825365379]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sgp6g")
+script = ExtResource("2_0wfyh")
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7" unique_id=667464341]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12812501, 0.12812501, 0.12812501, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7/bg" unique_id=1150025785]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 17.0
+offset_right = 999.0
+offset_bottom = 109.0
+
+[node name="LabelNumber" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7" unique_id=934727135]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 186.0
+offset_bottom = 165.0
+text = "#0
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="LabelTitle" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7" unique_id=226180897]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 19.0
+offset_right = 706.0
+offset_bottom = 102.0
+text = "Title"
+label_settings = SubResource("LabelSettings_0wfyh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="playButton" type="Node2D" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7" unique_id=841473058]
+
+[node name="bg" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7/playButton" unique_id=620424339]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+color = Color(0.100000024, 0.100000024, 0.100000024, 1)
+
+[node name="bg2" type="ColorRect" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7/playButton/bg" unique_id=1035527297]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 171.0
+offset_bottom = 41.0
+color = Color(0.35869282, 0.46121994, 0.871875, 1)
+
+[node name="Label" type="Label" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7/playButton" unique_id=2118586064]
+offset_left = 809.0
+offset_top = 45.0
+offset_right = 973.0
+offset_bottom = 80.0
+text = "Play"
+label_settings = SubResource("LabelSettings_sugp2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7/playButton" unique_id=1593881463]
+offset_left = 801.0
+offset_top = 40.0
+offset_right = 979.0
+offset_bottom = 87.0
+theme_type_variation = &"FlatButton"
+
+[connection signal="pressed" from="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton/playButton/Button" to="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton" method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2/playButton/Button" to="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton2" method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3/playButton/Button" to="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton3" method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4/playButton/Button" to="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton4" method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5/playButton/Button" to="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton5" method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6/playButton/Button" to="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton6" method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7/playButton/Button" to="MainMenu/CanvasLayer/Control/ScrollContainer/VBoxContainer/GameButton7" method="_on_button_pressed"]

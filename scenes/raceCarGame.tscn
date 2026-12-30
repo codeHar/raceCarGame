@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://bnk5vm8a6gnee"]
+
+[ext_resource type="Script" uid="uid://q16se8dsnem3" path="res://game_components/raceCarGame/race_car_game.gd" id="1_ubjgq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g6d6o"]
+font_size = 36
+outline_size = 12
+outline_color = Color(0.046875, 0.046875, 0.046875, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ywc65"]
+font_size = 60
+outline_size = 30
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jakv2"]
+font_size = 30
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[node name="raceCarGame" type="Node2D" unique_id=723810524]
+script = ExtResource("1_ubjgq")
+
+[node name="inGameUI" type="CanvasLayer" parent="." unique_id=615409259]
+visible = false
+
+[node name="ButtonQuit" type="Node2D" parent="inGameUI" unique_id=962892648]
+position = Vector2(983, 93)
+
+[node name="bg" type="ColorRect" parent="inGameUI/ButtonQuit" unique_id=1799611337]
+offset_left = -40.0
+offset_top = -75.0
+offset_right = 148.0
+offset_bottom = -4.0
+color = Color(0.012499988, 0.012499988, 0.012499988, 1)
+
+[node name="bg2" type="ColorRect" parent="inGameUI/ButtonQuit/bg" unique_id=378857093]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 181.0
+offset_bottom = 62.0
+color = Color(0.3029432, 0.38529342, 0.98125, 1)
+
+[node name="Label" type="Label" parent="inGameUI/ButtonQuit" unique_id=969920428]
+offset_left = -30.0
+offset_top = -64.0
+offset_right = 142.0
+offset_bottom = -14.0
+text = "Quit"
+label_settings = SubResource("LabelSettings_g6d6o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="inGameUI/ButtonQuit" unique_id=1200244226]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -39.0
+offset_top = -75.0
+offset_right = 150.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"FlatButton"
+
+[node name="StartScreen" type="CanvasLayer" parent="." unique_id=180223109]
+
+[node name="Panel" type="Panel" parent="StartScreen" unique_id=1965377059]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="ColorRect" parent="StartScreen" unique_id=504512467]
+offset_left = 365.0
+offset_top = 59.0
+offset_right = 805.0
+offset_bottom = 602.0
+color = Color(0.043749988, 0.043749988, 0.043749988, 1)
+
+[node name="bg2" type="ColorRect" parent="StartScreen/bg" unique_id=1195438083]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 14.0
+offset_right = 425.0
+offset_bottom = 528.0
+
+[node name="Title" type="Label" parent="StartScreen" unique_id=633535983]
+offset_left = 379.0
+offset_top = 73.0
+offset_right = 792.0
+offset_bottom = 201.0
+text = "Race Cars"
+label_settings = SubResource("LabelSettings_ywc65")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="dec" type="Label" parent="StartScreen" unique_id=866408029]
+offset_left = 379.0
+offset_top = 209.0
+offset_right = 792.0
+offset_bottom = 337.0
+text = "Race your car to win. Avoid the oil spils"
+label_settings = SubResource("LabelSettings_jakv2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonPlay" type="Node2D" parent="StartScreen" unique_id=346745982]
+position = Vector2(525, 420)
+
+[node name="bg" type="ColorRect" parent="StartScreen/ButtonPlay" unique_id=1141089147]
+offset_left = -40.0
+offset_top = -75.0
+offset_right = 148.0
+offset_bottom = -4.0
+color = Color(0.012499988, 0.012499988, 0.012499988, 1)
+
+[node name="bg2" type="ColorRect" parent="StartScreen/ButtonPlay/bg" unique_id=1777064886]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 181.0
+offset_bottom = 62.0
+color = Color(0.3029432, 0.38529342, 0.98125, 1)
+
+[node name="Label" type="Label" parent="StartScreen/ButtonPlay" unique_id=1311142958]
+offset_left = -30.0
+offset_top = -64.0
+offset_right = 142.0
+offset_bottom = -14.0
+text = "Play"
+label_settings = SubResource("LabelSettings_g6d6o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="StartScreen/ButtonPlay" unique_id=466556638]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -39.0
+offset_top = -75.0
+offset_right = 150.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"FlatButton"
+
+[node name="ButtonQuit" type="Node2D" parent="StartScreen" unique_id=757889450]
+position = Vector2(525, 509)
+
+[node name="bg" type="ColorRect" parent="StartScreen/ButtonQuit" unique_id=1050677821]
+offset_left = -40.0
+offset_top = -75.0
+offset_right = 148.0
+offset_bottom = -4.0
+color = Color(0.012499988, 0.012499988, 0.012499988, 1)
+
+[node name="bg2" type="ColorRect" parent="StartScreen/ButtonQuit/bg" unique_id=1884996571]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 181.0
+offset_bottom = 62.0
+color = Color(0.3029432, 0.38529342, 0.98125, 1)
+
+[node name="Label" type="Label" parent="StartScreen/ButtonQuit" unique_id=1912732677]
+offset_left = -30.0
+offset_top = -64.0
+offset_right = 142.0
+offset_bottom = -14.0
+text = "Quit"
+label_settings = SubResource("LabelSettings_g6d6o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="StartScreen/ButtonQuit" unique_id=2001171947]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -39.0
+offset_top = -75.0
+offset_right = 150.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"FlatButton"
+
+[node name="GameOverScreen" type="CanvasLayer" parent="." unique_id=1261850567]
+visible = false
+
+[node name="bg" type="ColorRect" parent="GameOverScreen" unique_id=1286593831]
+offset_left = 365.0
+offset_top = 59.0
+offset_right = 805.0
+offset_bottom = 602.0
+color = Color(0.043749988, 0.043749988, 0.043749988, 1)
+
+[node name="bg2" type="ColorRect" parent="GameOverScreen/bg" unique_id=363088380]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 14.0
+offset_right = 425.0
+offset_bottom = 528.0
+
+[node name="Title" type="Label" parent="GameOverScreen" unique_id=880571629]
+offset_left = 379.0
+offset_top = 73.0
+offset_right = 792.0
+offset_bottom = 311.0
+text = "Game Over :("
+label_settings = SubResource("LabelSettings_ywc65")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonQuit" type="Node2D" parent="GameOverScreen" unique_id=1306580744]
+position = Vector2(539, 444)
+
+[node name="bg" type="ColorRect" parent="GameOverScreen/ButtonQuit" unique_id=942028471]
+offset_left = -40.0
+offset_top = -75.0
+offset_right = 148.0
+offset_bottom = -4.0
+color = Color(0.012499988, 0.012499988, 0.012499988, 1)
+
+[node name="bg2" type="ColorRect" parent="GameOverScreen/ButtonQuit/bg" unique_id=2114249538]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 181.0
+offset_bottom = 62.0
+color = Color(0.3029432, 0.38529342, 0.98125, 1)
+
+[node name="Label" type="Label" parent="GameOverScreen/ButtonQuit" unique_id=419712188]
+offset_left = -30.0
+offset_top = -64.0
+offset_right = 142.0
+offset_bottom = -14.0
+text = "Quit"
+label_settings = SubResource("LabelSettings_g6d6o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameOverScreen/ButtonQuit" unique_id=1650773284]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -39.0
+offset_top = -75.0
+offset_right = 150.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"FlatButton"
+
+[node name="Panel" type="Panel" parent="GameOverScreen" unique_id=918305350]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
