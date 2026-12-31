@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bv7y08lgf3pse"]
+
+[ext_resource type="Texture2D" uid="uid://bmvcmbh20la70" path="res://art/racingCarGame/PNG/Objects/oil.png" id="1_f5epl"]
+[ext_resource type="Script" uid="uid://bwhgj6xyk7llp" path="res://game_components/raceCarGame/oil.gd" id="2_p8fbv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v04ny"]
+radius = 45.491146
+
+[node name="oil" type="Sprite2D" unique_id=1744221970 groups=["oil"]]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_f5epl")
+script = ExtResource("2_p8fbv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=137918186 groups=["oil"]]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=398094293 groups=["oil"]]
+shape = SubResource("CircleShape2D_v04ny")
+
+[node name="Timer" type="Timer" parent="." unique_id=349273834]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

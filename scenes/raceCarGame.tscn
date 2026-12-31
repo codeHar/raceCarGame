@@ -1,8 +1,11 @@
 [gd_scene format=4 uid="uid://bnk5vm8a6gnee"]
 
 [ext_resource type="Script" uid="uid://q16se8dsnem3" path="res://game_components/raceCarGame/race_car_game.gd" id="1_ubjgq"]
+[ext_resource type="Script" uid="uid://dl2wpvia7njy4" path="res://game_components/raceCarGame/track.gd" id="2_al4dk"]
 [ext_resource type="Texture2D" uid="uid://cs4diprxo5cvd" path="res://art/racingCarGame/Spritesheets/spritesheet_tiles.png" id="2_v04ny"]
 [ext_resource type="Texture2D" uid="uid://5lfmi08baw3t" path="res://art/racingCarGame/PNG/Objects/tires_white_alt.png" id="3_al4dk"]
+[ext_resource type="Script" uid="uid://b5peyadvadajb" path="res://game_components/raceCarGame/player.gd" id="5_1axlw"]
+[ext_resource type="Texture2D" uid="uid://jlri2oagdcsl" path="res://art/racingCarGame/PNG/Cars/car_blue_2.png" id="5_gcvpr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g6d6o"]
 font_size = 36
@@ -45,8 +48,15 @@ size = Vector2(513, 191.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_al4dk"]
 size = Vector2(19, 118)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1axlw"]
+size = Vector2(42, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eptaf"]
+size = Vector2(47, 26)
+
 [node name="raceCarGame" type="Node2D" unique_id=723810524]
 script = ExtResource("1_ubjgq")
+total_laps = 30
 
 [node name="inGameUI" type="CanvasLayer" parent="." unique_id=615409259]
 
@@ -91,7 +101,6 @@ grow_vertical = 2
 theme_type_variation = &"FlatButton"
 
 [node name="StartScreen" type="CanvasLayer" parent="." unique_id=180223109]
-visible = false
 
 [node name="Panel" type="Panel" parent="StartScreen" unique_id=1965377059]
 anchors_preset = 15
@@ -218,6 +227,13 @@ theme_type_variation = &"FlatButton"
 [node name="GameOverScreen" type="CanvasLayer" parent="." unique_id=1261850567]
 visible = false
 
+[node name="Panel" type="Panel" parent="GameOverScreen" unique_id=918305350]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="bg" type="ColorRect" parent="GameOverScreen" unique_id=1286593831]
 offset_left = 365.0
 offset_top = 59.0
@@ -282,14 +298,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"FlatButton"
 
-[node name="Panel" type="Panel" parent="GameOverScreen" unique_id=918305350]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="track" type="Node2D" parent="." unique_id=550334047]
+script = ExtResource("2_al4dk")
 
 [node name="ColorRect" type="ColorRect" parent="track" unique_id=842643135]
 offset_right = 1171.0
@@ -449,6 +459,7 @@ scale = Vector2(1.1, 1.1)
 texture = ExtResource("3_al4dk")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="track" unique_id=1663143141]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="track/StaticBody2D" unique_id=708128858]
 position = Vector2(575.5, 352.25)
@@ -461,23 +472,52 @@ polygon = PackedVector2Array(254, 137, 902, 139, 937, 154, 948, 182, 948, 523, 9
 polygon = PackedVector2Array(260, 137, 228, 145, 209, 164, 204, 189, 204, 529, 219, 555, 251, 565, 914, 564, 930, 621, 142, 618, 117, 443, 123, 269, 158, 85, 203, 63, 253, 82)
 
 [node name="TimerOilSpill" type="Timer" parent="track" unique_id=1587136729]
+wait_time = 2.0
+autostart = true
 
-[node name="OilSpawn1" type="Node2D" parent="." unique_id=342493020]
+[node name="OilSpawn1" type="Node2D" parent="track" unique_id=342493020 groups=["oilSpawns"]]
 position = Vector2(784, 197)
 
-[node name="OilSpawn2" type="Node2D" parent="." unique_id=577957787]
+[node name="OilSpawn2" type="Node2D" parent="track" unique_id=577957787 groups=["oilSpawns"]]
 position = Vector2(386, 508)
 
-[node name="OilSpawn3" type="Node2D" parent="." unique_id=666399925]
+[node name="OilSpawn3" type="Node2D" parent="track" unique_id=666399925 groups=["oilSpawns"]]
 position = Vector2(287, 190)
 
-[node name="LapMarker" type="Area2D" parent="." unique_id=2135624742 groups=["lap"]]
+[node name="LapMarker" type="Area2D" parent="track" unique_id=2135624742 groups=["lap"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LapMarker" unique_id=1667728396]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="track/LapMarker" unique_id=1667728396]
 position = Vector2(604.5, 197)
 shape = SubResource("RectangleShape2D_al4dk")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=663869470]
+position = Vector2(655, 223)
+collision_mask = 2
+script = ExtResource("5_1axlw")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1077612722]
+rotation = 1.5707964
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_gcvpr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1233757956]
+shape = SubResource("RectangleShape2D_1axlw")
+
+[node name="OilEffectTimer" type="Timer" parent="player" unique_id=1669732303]
+wait_time = 5.0
+
+[node name="playerDetection" type="Area2D" parent="player" unique_id=1971744304]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/playerDetection" unique_id=59969874]
+shape = SubResource("RectangleShape2D_eptaf")
+debug_color = Color(0.70196074, 0.107200496, 0.3536661, 0.41960785)
 
 [connection signal="pressed" from="inGameUI/ButtonQuit/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="StartScreen/ButtonPlay/Button" to="." method="_on_button_play_pressed"]
 [connection signal="pressed" from="StartScreen/ButtonQuit/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="GameOverScreen/ButtonQuit/Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="track/TimerOilSpill" to="track" method="_on_timer_oil_spill_timeout"]
+[connection signal="timeout" from="player/OilEffectTimer" to="player" method="_on_oil_effect_timer_timeout"]
+[connection signal="area_entered" from="player/playerDetection" to="player" method="_on_player_detection_area_entered"]

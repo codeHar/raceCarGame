@@ -28,6 +28,10 @@ folder_colors={
 "res://scenes/": "green"
 }
 
+[global_group]
+
+oil=""
+
 [gui]
 
 common/auto_focus_strategy=1
