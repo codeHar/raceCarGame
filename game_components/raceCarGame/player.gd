@@ -60,13 +60,9 @@ func _on_oil_effect_timer_timeout() -> void:
 	is_oiled = false
 
 func _on_player_detection_area_entered(area: Area2D) -> void:
-	print("Area Entered: ", area)
-	print("Area in oil group: ", area.is_in_group("oil"))
 	if area.is_in_group("lap"):
 		$"..".blue_laps +=1
-	print("isOiled: ", is_oiled)
 	if area.is_in_group("oil") and not is_oiled:
-		print("oil collide")
 		is_oiled = true
 		_oil_effect_timer.wait_time = oil_effect_duration
 		_oil_effect_timer.start()

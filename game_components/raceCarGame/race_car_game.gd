@@ -1,3 +1,4 @@
+class_name MainGame
 extends Node2D
 
 var game_started = false
